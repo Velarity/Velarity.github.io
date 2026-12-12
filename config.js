@@ -5,12 +5,11 @@
 window.PROFIL = {
   ad: "Veli",
   soyad: "ERSÖZ",
-  unvan: "AI Engineer · Otomasyon",
+  unvan: "Biyomedikal Mühendisi",
+  // Hero'da sırayla yazılan satırlar
   roller: [
     "Biyomedikal Mühendisi",
-    "Süreç otomasyonu geliştiricisi",
-    "Python · PyTorch · Explainable AI",
-    "AI Engineer adayı",
+    "Kendi otomasyon araçlarımı geliştiriyorum",
   ],
   ozet: "Hastanede sahada gördüğüm tekrar eden işleri yazılımla otomatikleştiriyorum. Bakım platformundan portal atama botuna, kendi kullandığım araçları geliştirip ekiple birlikte kullanıyorum. Şimdi bu deneyimi yapay zeka ile birleştirip AI Engineer olarak büyütmek istiyorum.",
   konum: "Kocaeli · Ankara",
