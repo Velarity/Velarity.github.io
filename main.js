@@ -57,6 +57,11 @@
     const st = el('div', 'stack');
     p.teknolojiler.forEach((t) => st.append(el('span', null, t)));
     a.append(el('span', 'kind', p.tur), el('h3', null, p.baslik), el('p', null, p.aciklama), st);
+    if (p.video) {
+      const v = el('button', 'vbtn', '▶ Videoyu izle'); v.type = 'button';
+      v.addEventListener('click', () => videoAc(p.baslik, p.video));
+      a.append(v);
+    }
     if (p.kod || p.link) {
       const l = el('div', 'plinks');
       if (p.kod) { const x = el('a', null, 'Kod →'); x.href = p.kod; x.target = '_blank'; x.rel = 'noopener'; l.append(x); }
@@ -70,6 +75,28 @@
     });
     $('#projectGrid').append(a);
   });
+
+  /* ---------- video penceresi (YouTube linki veya .mp4 dosyası) ---------- */
+  let vidOnceki = null;
+  function videoAc(baslik, kaynak) {
+    const kutu = $('#vidFrame'); kutu.innerHTML = '';
+    const yt = kaynak.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+    if (yt) {
+      const f = el('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.title = baslik; kutu.append(f);
+    } else {
+      const v = el('video'); v.src = kaynak; v.controls = true; v.autoplay = true; v.playsInline = true;
+      kutu.append(v);
+    }
+    $('#vidTitle').textContent = baslik;
+    vidOnceki = document.activeElement; $('#vid').hidden = false; $('#vidClose').focus();
+  }
+  function videoKapat() { $('#vid').hidden = true; $('#vidFrame').innerHTML = ''; if (vidOnceki) vidOnceki.focus({ preventScroll: true }); }
+  $('#vidClose').addEventListener('click', videoKapat);
+  $('#vid').addEventListener('click', (e) => { if (e.target.id === 'vid') videoKapat(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#vid').hidden) videoKapat(); });
 
   P.deneyim.forEach((d) => {
     const li = el('li', 'reveal');
