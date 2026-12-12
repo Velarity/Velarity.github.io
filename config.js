@@ -13,7 +13,7 @@ window.PROFIL = {
     "AI Engineer adayı",
   ],
   ozet: "Hastanede sahada gördüğüm tekrar eden işleri yazılımla otomatikleştiriyorum. Bakım platformundan portal atama botuna, kendi kullandığım araçları geliştirip ekiple birlikte kullanıyorum. Şimdi bu deneyimi yapay zeka ile birleştirip AI Engineer olarak büyütmek istiyorum.",
-  konum: "İstanbul · Kocaeli · Ankara",
+  konum: "Kocaeli · Ankara",
   durum: "AI Engineer pozisyonlarına açığım",
   istatistik: [
     { sayi: 3, etiket: "sahada kullanılan yazılım" },
