@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Engineer · Portfolyo</title>
+  <meta name="description" content="AI Engineer portfolyosu: LLM, agent, RAG ve iş süreçleri otomasyonu.">
+  <meta name="theme-color" content="#080b12">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+  <div id="progress"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div id="glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><i></i><span id="brandName"></span></a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#about">Hakkımda</a>
+          <a href="#skills">Yetenekler</a>
+          <a href="#projects">Projeler</a>
+          <a href="#demo">Demolar</a>
+          <a href="#experience">Deneyim</a>
+          <a href="#contact">İletişim</a>
+        </nav>
+        <button class="kbd" id="palBtn" type="button" aria-label="Komut paletini aç">Ctrl K</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow" id="eyebrow" lang="en"></span>
+        <h1 id="heroName"></h1>
+        <p class="role"><span class="prompt">&gt;</span><span id="typed"></span><span class="caret"></span></p>
+        <p class="lead" id="lead"></p>
+        <div class="actions">
+          <a class="btn solid" href="#contact">Benimle iletişime geç</a>
+          <a class="btn" href="#demo">Canlı demoları dene</a>
+          <a class="btn ghost" id="cvBtn" href="#" hidden download>CV indir</a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="agent card" aria-label="Agent konsolu animasyonu">
+        <div class="agent-bar"><i></i><i></i><i></i><b>agent.run()</b><span class="live">CANLI</span></div>
+        <div class="agent-task" id="agTask"></div>
+        <ol class="agent-steps" id="agSteps"></ol>
+        <div class="agent-foot">
+          <span id="agTok">0 token</span><span id="agTime">0.0 sn</span><span id="agCost">₺0,00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <h2>Hakkımda<span>.</span></h2>
+        <p class="sub">Süreci anla, sade çöz, sonucu ölç.</p>
+        <div id="aboutText"></div>
+        <div class="tags" id="tags"></div>
+      </div>
+      <aside class="card profile reveal">
+        <div class="avatar" aria-hidden="true"><span id="initials"></span></div>
+        <strong id="profName"></strong>
+        <div class="role-line" id="profRole" lang="en"></div>
+        <div class="status"><i></i><span id="profStatus"></span></div>
+        <div class="loc" id="profLoc"></div>
+        <p class="quote" id="quote"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2 class="reveal">Yetenekler<span>.</span></h2>
+      <p class="sub reveal">Model kurmaktan üretime almaya kadar kullandığım araçlar.</p>
+      <div class="skills" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2 class="reveal">Projeler<span>.</span></h2>
+      <p class="sub reveal">Seçtiğim işler. Kodlarına GitHub'dan bakabilirsin.</p>
+      <div class="projects" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="demo">
+    <div class="wrap">
+      <h2 class="reveal">Canlı demolar<span>.</span></h2>
+      <p class="sub reveal">Üçü de bu sayfada, tarayıcında çalışıyor. Sunucu yok, API anahtarı yok.</p>
+      <div class="tabs reveal" role="tablist" aria-label="Demolar">
+        <button class="tab" role="tab" id="t0" aria-controls="p-flow" aria-selected="true" type="button">Otomasyon akışı <small>servis talebi → görev atama</small></button>
+        <button class="tab" role="tab" id="t1" aria-controls="p-nb" aria-selected="false" type="button">Metin sınıflandırıcı <small>naive Bayes, canlı öğrenme</small></button>
+        <button class="tab" role="tab" id="t2" aria-controls="p-nn" aria-selected="false" type="button">Sinir ağı eğitimi <small>geri yayılım</small></button>
+      </div>
+      <div class="card demo reveal">
+
+        <div class="panel" id="p-flow" role="tabpanel" aria-labelledby="t0">
+          <p class="demo-not">Hastane teknik servisine gelen bir talep yaz ya da örnek seç, <b>Akışı çalıştır</b>'a bas. Talep sınıflandırılır, talep no / mahal / cihaz çıkarılır ve doğru ekibe görev olarak atanır. Model emin değilse işi bir mühendise bırakır.</p>
+          <div class="samples" id="flowSamples"></div>
+          <textarea id="flowIn" rows="3" aria-label="Gelen talep metni"></textarea>
+          <div class="ctl"><button type="button" class="on" id="flowRun">▶ Akışı çalıştır</button><span class="oku" id="flowStat"></span></div>
+          <div class="flow" id="flowNodes"></div>
+          <pre class="log" id="flowLog" aria-live="polite"></pre>
+        </div>
+
+        <div class="panel" id="p-nb" role="tabpanel" aria-labelledby="t1" hidden>
+          <p class="demo-not">Teknik servis taleplerini 4 sınıfa ayıran küçük bir model. Yazdıkça tahmin değişir. Yanlış bilirse doğru sınıfı seç ve <b>Öğret</b>: model hemen yeniden eğitilir.</p>
+          <textarea id="nbIn" rows="2" aria-label="Sınıflandırılacak metin">Hasta yatağının motoru çalışmıyor, yukarı kalkmıyor.</textarea>
+          <div class="nb-out" id="nbBars"></div>
+          <div class="nb-why" id="nbWhy"></div>
+          <div class="ctl">
+            <label>Doğru sınıf <select id="nbLabel"></select></label>
+            <button type="button" id="nbTeach">Öğret</button>
+            <button type="button" id="nbReset">Modeli sıfırla</button>
+            <span class="oku" id="nbInfo"></span>
+          </div>
+        </div>
+
+        <div class="panel" id="p-nn" role="tabpanel" aria-labelledby="t2" hidden>
+          <p class="demo-not">2 girişli, iki gizli katmanlı bir sinir ağı noktaları ayırmayı öğreniyor. Arka plan renkleri modelin karar sınırı. Tıklayarak nokta ekle (Shift+tık: diğer sınıf).</p>
+          <div class="nn-wrap">
+            <canvas id="nnCv" class="sim" aria-label="Sinir ağı karar sınırı"></canvas>
+            <div class="nn-side">
+              <div class="metric"><span>Epoch</span><b id="nnEp">0</b></div>
+              <div class="metric"><span>Kayıp</span><b id="nnLoss">--</b></div>
+              <div class="metric"><span>Doğruluk</span><b id="nnAcc">--</b></div>
+              <canvas id="nnLossCv" class="spark" aria-label="Kayıp grafiği"></canvas>
+            </div>
+          </div>
+          <div class="ctl">
+            <button type="button" data-ds="daire" class="on">Daire</button>
+            <button type="button" data-ds="xor">XOR</button>
+            <button type="button" data-ds="spiral">Spiral</button>
+            <label>Öğrenme oranı <input type="range" id="nnLr" min="0.005" max="0.3" step="0.005" value="0.06"></label>
+            <label>Nöron <input type="range" id="nnH" min="2" max="16" step="1" value="8"></label>
+            <button type="button" id="nnReset">Sıfırla</button>
+            <button type="button" id="nnPause">Duraklat</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2 class="reveal">Deneyim & eğitim<span>.</span></h2>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="block" id="terminal">
+    <div class="wrap">
+      <h2 class="reveal">Terminal<span>.</span></h2>
+      <p class="sub reveal"><b>help</b> yaz, Enter'a bas. <b>tema yesil</b> ile sitenin rengini değiştirebilirsin.</p>
+      <div class="term reveal">
+        <div class="term-bar"><i></i><i></i><i></i><b id="termTitle">~</b></div>
+        <div class="term-body" id="termBody">
+          <div id="termOut" class="out" aria-live="polite"></div>
+          <div class="term-line">
+            <label for="termIn" id="termPs"></label>
+            <input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal komutu">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="card contact-card reveal">
+        <div>
+          <h2>İletişim<span>.</span></h2>
+          <p class="sub">AI ve otomasyon odaklı ekiplerle çalışmak istiyorum. Bir mesaj yeter.</p>
+          <ul class="contact-list" id="contactList"></ul>
+        </div>
+        <a class="btn solid" id="mailBtn" href="#">Bana e-posta gönder</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <div id="palette" hidden>
+    <div class="pal-box" role="dialog" aria-modal="true" aria-label="Komut paleti">
+      <input id="palIn" type="text" placeholder="Komut ara… (bölüm, tema, e-posta)" autocomplete="off" aria-label="Komut ara">
+      <ul id="palList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>
