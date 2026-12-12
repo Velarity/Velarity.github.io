@@ -228,10 +228,12 @@ h2 span { color: var(--accent-2); }
 
 /* iletişim */
 .contact-card { padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; background: linear-gradient(135deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-2-rgb), .06)); }
-.contact-list { list-style: none; display: grid; gap: 8px; }
+.contact-list { list-style: none; display: grid; gap: 8px; margin-top: 16px; }
 .contact-list a { text-decoration: none; color: #c8cfdc; display: inline-flex; gap: 10px; align-items: center; }
 .contact-list a:hover { color: var(--accent-2); }
-.contact-list b { font: 600 .72rem var(--mono); color: var(--accent-2); width: 72px; text-transform: uppercase; letter-spacing: 1px; }
+.contact-list b { font: 600 .72rem var(--mono); color: var(--accent-2); width: 72px; letter-spacing: 1px; }
+/* iletişim düğmeleri */
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: .82rem; position: relative; z-index: 1; }
 
 /* komut paleti */

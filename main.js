@@ -81,9 +81,9 @@
 
   const I = P.iletisim;
   const linkler = [
-    ['e-posta', `mailto:${I.eposta}`, I.eposta],
-    ['github', I.github, I.github.replace(/^https?:\/\/(www\.)?/, '')],
-    ['linkedin', I.linkedin, I.linkedin.replace(/^https?:\/\/(www\.)?/, '')],
+    ['E-POSTA', `mailto:${I.eposta}`, I.eposta],
+    ['GITHUB', I.github, I.github.replace(/^https?:\/\/(www\.)?/, '')],
+    ['LINKEDIN', I.linkedin, I.linkedin.replace(/^https?:\/\/(www\.)?/, '')],
   ];
   linkler.forEach(([k, href, txt]) => {
     if (!href) return;
@@ -92,7 +92,17 @@
     a.append(el('b', null, k), txt); li.append(a);
     $('#contactList').append(li);
   });
-  $('#mailBtn').href = `mailto:${I.eposta}?subject=${encodeURIComponent('Merhaba ' + P.ad)}`;
+  $('#mailBtn').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(I.eposta)}&su=${encodeURIComponent('Merhaba ' + P.ad)}`;
+  $('#copyBtn').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(I.eposta); }
+    catch (err) {
+      const t = el('textarea'); t.value = I.eposta; document.body.append(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    b.textContent = 'Kopyalandı ✓';
+    setTimeout(() => { b.textContent = 'Adresi kopyala'; }, 1800);
+  });
   $('#footer').textContent = `© ${new Date().getFullYear()} ${tamAd} · Ctrl+K ile komut paleti`;
 
   /* ---------- tema ---------- */
