@@ -58,8 +58,16 @@
     p.teknolojiler.forEach((t) => st.append(el('span', null, t)));
     a.append(el('span', 'kind', p.tur), el('h3', null, p.baslik), el('p', null, p.aciklama), st);
     if (p.video) {
-      const v = el('button', 'vbtn', '▶ Videoyu izle'); v.type = 'button';
+      const v = el('button', 'vbtn', '▶ Tanıtım videosunu izle'); v.type = 'button';
       v.addEventListener('click', () => videoAc(p.baslik, p.video));
+      if (/\.mp4$/i.test(p.video)) {
+        const t = el('button', 'vthumb'); t.type = 'button';
+        t.setAttribute('aria-label', `${p.baslik} tanıtım videosunu izle`);
+        const im = el('img'); im.src = p.video.replace(/\.mp4$/i, '.jpg'); im.alt = ''; im.loading = 'lazy';
+        t.append(im, el('span', null, '▶'));
+        t.addEventListener('click', () => videoAc(p.baslik, p.video));
+        a.prepend(t);
+      }
       a.append(v);
     }
     if (p.kod || p.link) {
@@ -87,7 +95,7 @@
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.title = baslik; kutu.append(f);
     } else {
-      const v = el('video'); v.src = kaynak; v.controls = true; v.autoplay = true; v.playsInline = true;
+      const v = el('video'); v.src = kaynak; v.controls = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.poster = kaynak.replace(/\.mp4$/i, '.jpg');
       kutu.append(v);
     }
     $('#vidTitle').textContent = baslik;
